@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+<elements>
+  <!-- =========================
+       CLASS: DANCER
+       ========================= -->
+  <element name="Dancer" type="Class" source="Homebrew" id="ID_HOME_CLASS_DANCER">
+    <description>
+      <![CDATA[
+Dancers are agile martial artists who blend graceful movement, rhythm, and subtle magic. They support allies, disrupt enemies, and adapt to many roles through rehearsed dances, techniques, and unique Art Styles.
+      ]]>
+    </description>
+    <author url=""/> 
+
+    <setters>
+      <set name="hitdie">d8</set>
+      <set name="armorproficiency">Light Armor, Shields</set>
+      <set name="weaponproficiency">Simple Weapons, Martial Weapons</set>
+      <set name="toolproficiency">One artisan’s tool or one musical instrument</set>
+      <set name="savingthrows">Dexterity, Charisma</set>
+      <set name="skillnumber">2</set>
+      <set name="skillchoices">Acrobatics, Athletics, Deception, Insight, Perception, Performance</set>
+    </setters>
+
+    <rules>
+      <!-- Level 1 -->
+      <level value="1">
+        <grant type="Class Feature" id="ID_HOME_DANCER_DANCE" />
+        <grant type="Class Feature" id="ID_HOME_DANCER_FIGHTING_STYLE" />
+      </level>
+
+      <!-- Level 2 -->
+      <level value="2">
+        <grant type="Class Feature" id="ID_HOME_DANCER_GRACE" />
+        <grant type="Class Feature" id="ID_HOME_DANCER_TECHNIQUES" />
+        <grant type="Class Feature" id="ID_HOME_DANCER_RHYTHM" />
+      </level>
+
+      <!-- Level 3 -->
+      <level value="3">
+        <grant type="Class Feature" id="ID_HOME_DANCER_AVOIDANCE" />
+        <grant type="Class Feature" id="ID_HOME_DANCER_ART_STYLE" />
+        <grant type="Class Feature" id="ID_HOME_DANCER_CANTRIPS" />
+      </level>
+
+      <!-- Level 4 -->
+      <level value="4">
+        <grant type="Class Feature" id="ID_INTERNAL_ASI" />
+        <grant type="Class Feature" id="ID_HOME_DANCER_RESOLUTE_FOCUS" />
+      </level>
+
+      <!-- Level 5 -->
+      <level value="5">
+        <grant type="Class Feature" id="ID_HOME_DANCER_SWIFT_REACTIONS" />
+      </level>
+
+      <!-- Level 6 -->
+      <level value="6">
+        <grant type="Archetype Feature" id="ID_HOME_DANCER_ART_STYLE_6" />
+      </level>
+
+      <!-- Level 7 -->
+      <level value="7">
+        <grant type="Class Feature" id="ID_HOME_DANCER_KEEN_MOMENTUM" />
+      </level>
+
+      <!-- Level 8 -->
+      <level value="8">
+        <grant type="Class Feature" id="ID_INTERNAL_ASI" />
+      </level>
+
+      <!-- Level 9 -->
+      <level value="9">
+        <grant type="Class Feature" id="ID_HOME_DANCER_TECHNIQUE_SLOT_3" />
+      </level>
+
+      <!-- Level 10 -->
+      <level value="10">
+        <grant type="Class Feature" id="ID_INTERNAL_ASI" />
+        <grant type="Class Feature" id="ID_HOME_DANCER_CULTURAL_KNOWLEDGE" />
+      </level>
+
+      <!-- Level 11 -->
+      <level value="11">
+        <grant type="Archetype Feature" id="ID_HOME_DANCER_ART_STYLE_11" />
+      </level>
+
+      <!-- Level 12 -->
+      <level value="12">
+        <grant type="Class Feature" id="ID_INTERNAL_ASI" />
+      </level>
+
+      <!-- Level 13 -->
+      <level value="13">
+        <grant type="Class Feature" id="ID_HOME_DANCER_LIBERATION" />
+      </level>
+
+      <!-- Level 14 -->
+      <level value="14">
+        <grant type="Class Feature" id="ID_HOME_DANCER_SWIFT_REACTIONS_2" />
+        <grant type="Class Feature" id="ID_HOME_DANCER_TECHNIQUE_SLOT_4" />
+      </level>
+
+      <!-- Level 15 -->
+      <level value="15">
+        <grant type="Class Feature" id="ID_HOME_DANCER_QUINTESSENCE" />
+      </level>
+
+      <!-- Level 16 -->
+      <level value="16">
+        <grant type="Class Feature" id="ID_INTERNAL_ASI" />
+      </level>
+
+      <!-- Level 17 -->
+      <level value="17">
+        <grant type="Archetype Feature" id="ID_HOME_DANCER_ART_STYLE_17" />
+      </level>
+
+      <!-- Level 18 -->
+      <level value="18">
+        <grant type="Class Feature" id="ID_HOME_DANCER_TECHNIQUE_SLOT_5" />
+      </level>
+
+      <!-- Level 19 -->
+      <level value="19">
+        <grant type="Class Feature" id="ID_INTERNAL_ASI" />
+      </level>
+
+      <!-- Level 20 -->
+      <level value="20">
+        <grant type="Class Feature" id="ID_HOME_DANCER_PERFECT_RHYTHM" />
+      </level>
+    </rules>
+  </element>
+
+  <!-- =========================
+       CORE CLASS FEATURES
+       ========================= -->
+
+  <!-- Dance -->
+  <element name="Dance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_DANCE">
+    <description>
+      <![CDATA[
+You rehearse powerful dances. You know one dance at 1st level and can keep more rehearsed as you level. As a bonus action, you can expend a Dance charge to begin a rehearsed dance for 1 minute. You may shift between rehearsed dances as a bonus action, but only one dance can be active at a time. Dancing ends early if you choose, become incapacitated, or your speed is 0 at the start of your turn. Heavy weapons prevent you from beginning a dance. You have Dance charges equal to 2 + your Charisma modifier and regain all expended charges after a long rest.
+      ]]>
+    </description>
+    <rules>
+      <select type="Class Feature" name="Rehearsed Dance" number="1" supports="Dancer Dance" />
+    </rules>
+  </element>
+
+  <!-- Example dances as separate selectable features -->
+  <element name="Inferno Dance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_DANCE_INFERNO" supports="Dancer Dance">
+    <description>
+      <![CDATA[
+While this dance is active, when you hit with a weapon or unarmed strike you add your proficiency bonus to the damage, but your AC is reduced by half your proficiency bonus (rounded down).
+      ]]>
+    </description>
+  </element>
+
+  <element name="River Dance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_DANCE_RIVER" supports="Dancer Dance">
+    <description>
+      <![CDATA[
+You gain +1 AC, ignore difficult terrain, and have advantage on saves against being grappled or restrained, but you can’t benefit from the Dodge action and can’t make attack rolls with advantage.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Typhoon Dance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_DANCE_TYPHOON" supports="Dancer Dance">
+    <description>
+      <![CDATA[
+Your speed increases by 10 feet and you have advantage on Dexterity checks and saves, but disadvantage on Wisdom checks and saves.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Eclipse Dance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_DANCE_ECLIPSE" supports="Dancer Dance">
+    <description>
+      <![CDATA[
+You gain +1 to your spell save DC and advantage on Charisma checks and saves, but disadvantage on Constitution saves.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Tranquil Dance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_DANCE_TRANQUIL" supports="Dancer Dance">
+    <description>
+      <![CDATA[
+You make attack rolls with advantage, but your attacks don’t deal extra damage on a critical hit.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Mountain Dance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_DANCE_MOUNTAIN" supports="Dancer Dance">
+    <description>
+      <![CDATA[
+When you take damage from a weapon or unarmed attack, you reduce it by half your proficiency bonus, but your speed is reduced by 10 feet.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Aurora Dance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_DANCE_AURORA" supports="Dancer Dance">
+    <description>
+      <![CDATA[
+Whenever you restore hit points to a creature, it regains extra hit points equal to your proficiency bonus, but you subtract 1d4 from your attack rolls and saving throws.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Fighting Style -->
+  <element name="Fighting Style (Dancer)" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_FIGHTING_STYLE">
+    <description>
+      <![CDATA[
+You adopt a particular fighting style as your specialty. Choose one of the dancer fighting styles.
+      ]]>
+    </description>
+    <rules>
+      <select type="Fighting Style" name="Dancer Fighting Style" number="1" supports="Dancer" />
+    </rules>
+  </element>
+
+  <!-- A few example Fighting Styles; add the rest similarly -->
+  <element name="Archery (Dancer)" type="Fighting Style" source="Homebrew" id="ID_HOME_DANCER_FS_ARCHERY" supports="Dancer">
+    <description><![CDATA[You gain a +2 bonus to attack rolls you make with ranged weapons.]]></description>
+    <rules>
+      <stat name="ranged attack bonus" value="2" />
+    </rules>
+  </element>
+
+  <element name="Dueling (Dancer)" type="Fighting Style" source="Homebrew" id="ID_HOME_DANCER_FS_DUELING" supports="Dancer">
+    <description><![CDATA[While wielding a melee weapon in one hand and no other weapons, you gain +2 to attack rolls with that weapon.]]></description>
+  </element>
+
+  <element name="Two-Weapon Fighting (Dancer)" type="Fighting Style" source="Homebrew" id="ID_HOME_DANCER_FS_TWF" supports="Dancer">
+    <description><![CDATA[When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack.]]></description>
+  </element>
+
+  <!-- Grace -->
+  <element name="Grace" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_GRACE">
+    <description>
+      <![CDATA[
+At 2nd level, you gain a pool of Grace points, as shown in the class table. You spend Grace to fuel techniques and some spells. You regain all expended Grace after a short or long rest. Your Grace save DC equals 8 + proficiency bonus + Charisma modifier.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Techniques -->
+  <element name="Techniques" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_TECHNIQUES">
+    <description>
+      <![CDATA[
+At 2nd level, you learn dancer techniques. You have technique slots, gaining more as you level, and can learn offensive, supportive, or adaptive techniques. When you gain a dancer level, you can replace a known technique with another you qualify for.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Rhythm -->
+  <element name="Rhythm" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_RHYTHM">
+    <description>
+      <![CDATA[
+You gain Rhythm dice (starting as 2d4). Certain features and techniques roll these dice for extra damage or effects. Matching die results increase the total effect (two, three, or four matches give progressively higher bonuses). Rhythm dice and their bonuses are never doubled on a critical hit.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Avoidance -->
+  <element name="Avoidance" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_AVOIDANCE">
+    <description>
+      <![CDATA[
+Starting at 3rd level, when an attack misses you or you succeed on a save against an area effect, you can use your reaction to move 5 feet without provoking opportunity attacks. This distance increases to 10 feet at 7th level and 15 feet at 14th level.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Art Style picker (subclass) -->
+  <element name="Art Style" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_ART_STYLE">
+    <description>
+      <![CDATA[
+At 3rd level, you choose an Art Style that shapes your approach to battle and performance, such as Acrobatics, Bewitching, the Dead, the Dervish, the Fury, the Magi, the Paragon, the Nymph, the Saint, War, or Weaving. You gain additional features at 3rd, 6th, 11th, and 17th levels.
+      ]]>
+    </description>
+    <rules>
+      <select type="Archetype" name="Art Style" number="1" supports="Dancer" />
+    </rules>
+  </element>
+
+  <!-- Cantrips & leveled spells (generic class side) -->
+  <element name="Dancer Cantrips" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_CANTRIPS">
+    <description>
+      <![CDATA[
+You learn two cantrips from the dancer list (including utility cantrips like Dancing Lights, Guidance, Minor Illusion, Prestidigitation, etc.). When you gain a level, you may replace one dancer cantrip with another from the list.
+      ]]>
+    </description>
+  </element>
+
+  <!-- ASI handled by Aurora’s internal ASI feature id -->
+
+  <!-- Resolute Focus -->
+  <element name="Resolute Focus" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_RESOLUTE_FOCUS">
+    <description>
+      <![CDATA[
+From 4th level, when you match at least three Rhythm dice, score a critical hit, or succeed on a save against a leveled spell, you regain 1 Grace point (once per turn).
+      ]]>
+    </description>
+  </element>
+
+  <!-- Swift Reactions -->
+  <element name="Swift Reactions" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_SWIFT_REACTIONS">
+    <description>
+      <![CDATA[
+At 5th level, you can have two reactions per round, though still only one reaction on any single turn and not the same reaction more than once before your next turn.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Swift Reactions (2)" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_SWIFT_REACTIONS_2">
+    <description>
+      <![CDATA[
+At 14th level, your reaction capacity increases to three reactions per round, still limited to one reaction on any single turn and each reaction type only once.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Keen Momentum -->
+  <element name="Keen Momentum" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_KEEN_MOMENTUM">
+    <description>
+      <![CDATA[
+At 7th level, you add your Charisma modifier to initiative rolls. After Resolute Focus triggers, your next Rhythm roll before the end of your next turn is made with advantage.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Cultural Knowledge -->
+  <element name="Cultural Knowledge" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_CULTURAL_KNOWLEDGE">
+    <description>
+      <![CDATA[
+At 10th level, you gain one language or tool proficiency. After observing and interacting with a creature for several minutes outside combat, you gain advantage on Insight and Persuasion checks against it for 1 hour, and can learn details about its abilities such as notable features, spellcasting tier, or proficient skills/tools.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Liberation -->
+  <element name="Liberation" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_LIBERATION">
+    <description>
+      <![CDATA[
+At 13th level, your dance no longer ends if your speed is 0 or you are paralyzed, restrained, or stunned. At the start of your turn, you can spend 1 Grace point and your action to end one of these conditions on yourself, or as a bonus action touch a creature to end one of these conditions on it.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Quintessence -->
+  <element name="Quintessence" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_QUINTESSENCE">
+    <description>
+      <![CDATA[
+At 15th level, as an action you may spend Grace points to restore a spell slot to a creature within 60 feet, at a cost of 1 Grace per slot level (up to your proficiency bonus). A creature can benefit from this feature once per long rest.
+      ]]>
+    </description>
+  </element>
+
+  <!-- Perfect Rhythm -->
+  <element name="Perfect Rhythm" type="Class Feature" source="Homebrew" id="ID_HOME_DANCER_PERFECT_RHYTHM">
+    <description>
+      <![CDATA[
+At 20th level, your Rhythm bonuses improve (+3/+7/+15 for matching two, three, or four dice). Once per turn when you roll Rhythm dice, you can change one die to any value.
+      ]]>
+    </description>
+  </element>
+
+  <!-- =========================
+       ART STYLES (SUBCLASSES)
+       Only one fully stubbed as example; copy pattern for others.
+       ========================= -->
+
+  <element name="Art of Acrobatics" type="Archetype" source="Homebrew" id="ID_HOME_DANCER_ART_ACROBATICS" supports="Dancer">
+    <description>
+      <![CDATA[
+You dance like the wind, focusing on agility, aerial movement, and battlefield positioning.
+      ]]>
+    </description>
+    <rules>
+      <!-- level 3 features -->
+      <grant type="Archetype Feature" id="ID_HOME_DANCER_ACROBATICS_ACROBATIC_DANCER" level="3" />
+      <grant type="Archetype Feature" id="ID_HOME_DANCER_ACROBATICS_WIND_RIDER" level="3" />
+      <!-- level 6 -->
+      <grant type="Archetype Feature" id="ID_HOME_DANCER_ACROBATICS_ZEPHYR_AGILITY" level="6" />
+      <grant type="Archetype Feature" id="ID_HOME_DANCER_ACROBATICS_WIND_AT_BACK" level="6" />
+      <!-- level 11 -->
+      <grant type="Archetype Feature" id="ID_HOME_DANCER_ACROBATICS_ACROBAT_ENDURANCE" level="11" />
+      <!-- level 17 -->
+      <grant type="Archetype Feature" id="ID_HOME_DANCER_ACROBATICS_AZURE_SKIES" level="17" />
+    </rules>
+  </element>
+
+  <element name="Acrobatic Dancer" type="Archetype Feature" source="Homebrew" id="ID_HOME_DANCER_ACROBATICS_ACROBATIC_DANCER">
+    <description>
+      <![CDATA[
+You gain Perception proficiency and the Cat-like Reflexes, Nimble, and Spinning Wheel Strike techniques. While dancing, Athletics and Acrobatics checks treat rolls of 9 or lower on the d20 as 10.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Wind Rider" type="Archetype Feature" source="Homebrew" id="ID_HOME_DANCER_ACROBATICS_WIND_RIDER">
+    <description>
+      <![CDATA[
+While airborne, you can use your reaction to jump 10 feet in a straight line. If you hit a creature your size or larger while mid-air, you don’t fall until the start of your next turn. Jump distance increases at higher levels.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Zephyrian Agility" type="Archetype Feature" source="Homebrew" id="ID_HOME_DANCER_ACROBATICS_ZEPHYR_AGILITY">
+    <description>
+      <![CDATA[
+When you begin or shift a dance, or as a bonus action while dancing, you may Dash, Disengage, or make a single weapon or unarmed attack. You also learn the Agile Evasion technique.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Wind at Your Back" type="Archetype Feature" source="Homebrew" id="ID_HOME_DANCER_ACROBATICS_WIND_AT_BACK">
+    <description>
+      <![CDATA[
+While dancing, friendly creatures within 10 feet gain the positive effect of your current dance (20 feet at 12th level).
+      ]]>
+    </description>
+  </element>
+
+  <element name="Acrobat’s Endurance" type="Archetype Feature" source="Homebrew" id="ID_HOME_DANCER_ACROBATICS_ACROBAT_ENDURANCE">
+    <description>
+      <![CDATA[
+You gain climb and swim speeds equal to your walking speed, ignore difficult terrain, and can hold your breath three times as long. After a short rest, you may instead remove max-HP reduction and reduce exhaustion by 1. You can now use Avoidance while airborne and run along vertical surfaces when Dashing.
+      ]]>
+    </description>
+  </element>
+
+  <element name="Dancer of the Azure Skies" type="Archetype Feature" source="Homebrew" id="ID_HOME_DANCER_ACROBATICS_AZURE_SKIES">
+    <description>
+      <![CDATA[
+Your dances grant extra benefits such as retaliatory slashes, extra speed, reduced fall damage, or minor regeneration, depending on which dance is active. As a reaction you can spend 1 Grace point to grant one of these bonus effects to an ally who starts or moves within 20 feet of you.
+      ]]>
+    </description>
+  </element>
+
+  <!-- TODO: In the same pattern, add:
+       - Art of Bewitching
+       - Art of the Dead
+       - Art of the Dervish
+       - Art of the Fury
+       - Art of the Magi
+       - Art of the Paragon
+       - Art of the Nymph
+       - Art of the Saint
+       - Art of War
+       - Art of Weaving
+       With their 3rd/6th/11th/17th-level features.
+  -->
+
+</elements>
